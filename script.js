@@ -26,23 +26,26 @@ if (
         }
     });
 
-    introEnvelope.addEventListener("click", async () => {
+    introEnvelope.addEventListener("click", () => {
         if (introEnvelope.disabled) {
             return;
         }
 
         introEnvelope.disabled = true;
         letterIntro.classList.add("is-closing");
-        letterIntro.getBoundingClientRect();
-        const animations = letterIntro.getAnimations({ subtree: true });
-        await Promise.allSettled(animations.map((animation) => animation.finished));
-        if (letterIntro.open) {
-            letterIntro.close();
-        }
+
+        /* Tutup setelah animasi flap + fade selesai (timer, bukan
+           animation.finished — animasi hati intro infinite). */
+        window.setTimeout(() => {
+            if (letterIntro.open) {
+                letterIntro.close();
+            }
+        }, 620);
     });
 }
 
 const messageEnvelope = document.querySelector(".message-envelope");
+const messageStage = document.querySelector(".message-stage");
 const friendLetterDialog = document.querySelector("#friend-letter-dialog");
 const friendLetterClose = friendLetterDialog?.querySelector(".friend-letter-close");
 
@@ -51,9 +54,20 @@ if (
     friendLetterDialog instanceof HTMLDialogElement &&
     friendLetterClose instanceof HTMLButtonElement
 ) {
+    let letterOpening = false;
+
     messageEnvelope.addEventListener("click", () => {
-        friendLetterDialog.showModal();
+        if (letterOpening || friendLetterDialog.open) {
+            return;
+        }
+
+        letterOpening = true;
         messageEnvelope.setAttribute("aria-expanded", "true");
+        messageStage?.classList.add("is-opening");
+
+        window.setTimeout(() => {
+            friendLetterDialog.showModal();
+        }, 760);
     });
 
     friendLetterClose.addEventListener("click", () => friendLetterDialog.close());
@@ -72,7 +86,9 @@ if (
     });
 
     friendLetterDialog.addEventListener("close", () => {
+        messageStage?.classList.remove("is-opening");
         messageEnvelope.setAttribute("aria-expanded", "false");
+        letterOpening = false;
         messageEnvelope.focus();
     });
 }
@@ -137,7 +153,7 @@ function layoutGalleryMasonry() {
 
         item.style.width = `${columnWidth}px`;
         item.style.aspectRatio = `${aspect}`;
-        item.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        item.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(var(--tilt, 0deg))`;
         columnHeights[target] += itemHeight + gap;
     });
 
@@ -278,4 +294,46 @@ mediaViewer.addEventListener("close", () => {
     viewerImage.hidden = true;
     viewerVideo.hidden = true;
     viewerCover.hidden = false;
+});
+
+/* ===== Hujan hati kertas: hati kecil berjatuhan pelan di seluruh
+   situs — signature website surat viral. Nonaktif bila user memilih
+   reduced motion. ===== */
+(function dropPetalHearts() {
+    const petalField = document.querySelector(".petal-field");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!petalField || reduceMotion) {
+        return;
+    }
+
+    const HEART_PATH = "M12 21.35l-1.45-1.32C5.4 15.36 2 12.54 2 8.89 2 5.9 4.42 3.5 7.5 3.5c1.74 0 3.41.81 4.5 2.09C13.09 4.31 14.76 3.5 16.5 3.5 19.58 3.5 22 5.9 22 8.89c0 3.73-3.4 6.61-6.55 9.14L12 21.35z";
+    const COLORS = ["#a45447", "#c98a7a", "#c2a565", "#7a8ba3"];
+    const count = Math.min(18, Math.max(8, Math.floor(window.innerWidth / 85)));
+
+    for (let index = 0; index < count; index += 1) {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+
+        const color = COLORS[index % COLORS.length];
+        const size = 8 + Math.random() * 7;
+        const duration = 12 + Math.random() * 10;
+
+        petal.style.setProperty("--x", `${(index / count) * 96 + Math.random() * 4}vw`);
+        petal.style.setProperty("--s", `${size}px`);
+        petal.style.setProperty("--d", `${duration}s`);
+        petal.style.setProperty("--delay", `${-Math.random() * duration}s`);
+        petal.style.setProperty("--o", (0.24 + Math.random() * 0.26).toFixed(2));
+
+        petal.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART_PATH}" fill="${color}"/></svg>`;
+        petalField.append(petal);
+    }
+})();
+
+/* ===== Kejutan: kartu catatan terbalik — ketuk untuk membuka ===== */
+document.querySelectorAll(".flip-card").forEach((card) => {
+    card.addEventListener("click", () => {
+        const flipped = card.classList.toggle("is-flipped");
+        card.setAttribute("aria-expanded", String(flipped));
+    });
 });
