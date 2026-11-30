@@ -1,3 +1,9 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 /* ===== Konsep: "Kiriman dari rumah" — situs sebagai buku kenangan di atas
    kertas hangat. Palet disiplin 3 warna: kertas krem, tinta cokelat,
    merah anggur (seal). Tidak ada cutout/stiker melayang. Foto tampil
@@ -17,4 +23,2022 @@
     --avion: #4a6582;
     --rule: rgba(86, 66, 46, 0.3);
     --grain: 0.16;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    color: var(--ink-soft);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.6;
+    background-color: var(--paper);
+}
+
+/* Butiran kertas: noise SVG sangat halus di atas seluruh halaman */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 61;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: var(--grain);
+    mix-blend-mode: multiply;
+}
+
+/* Bingkai garis tipis ala lembar stationery, konsisten di semua "halaman" */
+body::before {
+    content: "";
+    position: fixed;
+    inset: clamp(9px, 1.6vw, 18px);
+    z-index: 60;
+    pointer-events: none;
+    border: 1px solid var(--rule);
+}
+
+.letter-intro {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background:
+        radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.75) 0 1px, transparent 2px),
+        radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.6) 0 1px, transparent 2px),
+        radial-gradient(ellipse at 18% 22%, rgba(255, 249, 238, 0.9), transparent 35%),
+        radial-gradient(ellipse at 82% 78%, rgba(238, 222, 196, 0.9), transparent 42%),
+        linear-gradient(135deg, #ece3ce 0%, #f6eedd 52%, #e6dac1 100%);
+    color: var(--ink);
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+
+.letter-intro::backdrop {
+    background: rgba(46, 36, 26, 0.72);
+    transition: background-color 0.4s ease;
+}
+
+.letter-intro.is-closing {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.letter-intro.is-closing::backdrop {
+    background: transparent;
+}
+
+.intro-scene {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1.3rem;
+}
+
+.intro-envelope {
+    position: relative;
+    display: block;
+    width: min(80vw, 480px);
+    aspect-ratio: 1.55;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    isolation: isolate;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.intro-envelope-back {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 1px solid rgba(255, 242, 222, 0.9);
+    border-radius: 8px;
+    background: linear-gradient(145deg, #d9a77f, #bc7959);
+    box-shadow: 0 24px 60px rgba(74, 54, 33, 0.32);
+}
+
+.intro-envelope-front {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(145deg, #eac49e, #c58b69);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+
+.intro-envelope-flap {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 4;
+    height: 58%;
+    background: linear-gradient(145deg, #f3d9b8, #d9a77f);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    backface-visibility: hidden;
+    transition: transform 0.4s ease;
+}
+
+.intro-envelope-label {
+    position: absolute;
+    z-index: 5;
+    top: 68%;
+    left: 50%;
+    color: rgba(101, 38, 32, 0.8);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    transform: translate(-50%, -50%);
+}
+
+.intro-envelope-seal {
+    position: absolute;
+    z-index: 6;
+    top: 57%;
+    left: 50%;
+    display: grid;
+    width: 2.8rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgba(255, 246, 232, 0.85);
+    border-radius: 50%;
+    background: var(--wine);
+    box-shadow: 0 4px 12px rgba(74, 54, 33, 0.3);
+    color: #f7ead8;
+    font-size: 1.3rem;
+    transform: translate(-50%, -50%);
+}
+
+.intro-envelope:hover {
+    transform: translateY(-5px) rotate(-1deg);
+}
+
+.intro-envelope:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 10px;
+}
+
+.intro-hint {
+    color: var(--ink-faint);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+}
+
+.letter-intro.is-closing .intro-envelope {
+    opacity: 0;
+    transform: translateY(-1.5rem) scale(0.9);
+}
+
+.letter-intro.is-closing .intro-envelope-flap {
+    transform: rotateX(165deg);
+}
+
+.scene {
+    position: relative;
+    min-height: 100svh;
+    padding: 7rem clamp(1.5rem, 6vw, 6rem) 4rem;
+    overflow: hidden;
+    isolation: isolate;
+    scroll-margin-top: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.scene-content {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1240px);
+    margin: auto;
+}
+
+/* ===== HERO: halaman pembuka — tipografi di atas kertas,
+   kipas 3 polaroid seperti foto yang diselipkan, plus perangko
+   "With love, from home" + postmark di pojok ===== */
+
+.hero-scene {
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 50% 28%, rgba(255, 251, 242, 0.55), transparent 58%),
+        var(--paper);
+}
+
+.hero-copy {
+    position: relative;
+    width: min(100%, 680px);
+    margin: auto;
+    padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem);
+    text-align: center;
+}
+
+.eyebrow {
+    color: var(--wine);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+}
+
+.hero-copy h1 {
+    display: block;
+    width: min(100%, 15ch);
+    margin: 1.4rem auto 1.2rem;
+    color: var(--ink);
+    font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    text-align: center;
+}
+
+.scatter-word {
+    display: block;
+    opacity: 0;
+}
+
+.hero-scene.is-active .scatter-word {
+    animation: gather 1.1s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.word-one {
+    --scatter-x: -30px;
+    --scatter-y: -16px;
+    --scatter-rotate: -2.5deg;
+}
+
+.word-two {
+    --scatter-x: 26px;
+    --scatter-y: 22px;
+    --scatter-rotate: 1.6deg;
+    color: var(--wine-deep);
+}
+
+.hero-scene.is-active .word-two {
+    animation-delay: 0.16s;
+}
+
+.hero-subtitle {
+    max-width: 34rem;
+    margin: 0 auto;
+    color: var(--ink-soft);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+    line-height: 1.8;
+    opacity: 0;
+}
+
+.hero-scene.is-active .hero-subtitle {
+    animation: fade-up 0.8s 0.7s both;
+}
+
+/* Kipas polaroid: 3 foto bertumpuk sedikit, seperti diselipkan bersama.
+   Perangko + postmark menempel di pojok kanan atas kipas = satu
+   komposisi utuh, bukan elemen tersebar. */
+.hero-photos {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-top: clamp(2rem, 4.5vh, 3rem);
+    padding-inline: 0.5rem;
+}
+
+.hero-photo {
+    position: relative;
+    width: clamp(138px, 18.5vw, 188px);
+    padding: 8px 8px 24px;
+    border: 1px solid rgba(56, 41, 30, 0.09);
+    background: linear-gradient(180deg, #fffdf5 0%, #faf3e3 100%);
+    box-shadow: 0 14px 28px rgba(56, 41, 30, 0.24);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hero-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+/* Framing wajah: posisi crop disesuaikan per foto sumber supaya
+   area wajah yang terlihat di jendela polaroid sama dengan crop
+   aslinya (photo-007 x≈124, photo-023 x≈93, photo-043 y≈123) */
+.hero-photo-one img {
+    object-position: 50% 50%;
+}
+
+.hero-photo-two img {
+    object-position: 38% 50%;
+}
+
+.hero-photo-three img {
+    object-position: 50% 37%;
+}
+
+.hero-photo-one {
+    z-index: 1;
+    margin-right: -12px;
+    transform: rotate(-5deg) translateY(8px);
+}
+
+.hero-photo-two {
+    z-index: 3;
+    width: clamp(152px, 20.5vw, 208px);
+    margin-inline: -12px;
+    transform: rotate(1.5deg) translateY(-4px);
+}
+
+.hero-photo-three {
+    z-index: 2;
+    margin-left: -12px;
+    transform: rotate(4.5deg) translateY(12px);
+}
+
+.hero-photo:hover {
+    transform: rotate(0deg) translateY(-6px);
+    box-shadow: 0 20px 36px rgba(56, 41, 30, 0.3);
+}
+
+/* Washi tape hanya di polaroid tengah: satu penanda "ditempel" */
+.hero-photo-two::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    z-index: 4;
+    width: 74px;
+    height: 20px;
+    background: linear-gradient(180deg, rgba(236, 218, 176, 0.92) 0%, rgba(220, 198, 148, 0.86) 100%);
+    box-shadow: 0 2px 5px rgba(56, 41, 30, 0.18);
+    clip-path: polygon(2% 0, 30% 4%, 62% 0, 98% 6%, 100% 32%, 96% 66%, 100% 100%, 64% 95%, 30% 100%, 0 92%, 4% 58%, 0 26%);
+    transform: translateX(-50%) rotate(-2deg);
+}
+
+/* Perangko "With love, from home" + postmark — menempel di
+   pojok kipas polaroid, seperti surat yang dicap lalu diselipkan */
+.hero-stamp {
+    position: absolute;
+    top: -2.4rem;
+    right: clamp(0.5rem, 7%, 4.5rem);
+    z-index: 5;
+    width: 92px;
+    padding: 6px;
+    border: 2px dashed rgba(56, 41, 30, 0.45);
+    background: #fdfaf0;
+    box-shadow: 0 8px 20px rgba(56, 41, 30, 0.2);
+    transform: rotate(7deg);
+}
+
+.hero-stamp-inner {
+    display: grid;
+    place-items: center;
+    height: 62px;
+    background: linear-gradient(160deg, #9c4a41 0%, #6f2b26 100%);
+    color: #f7ead8;
+    font-size: 1.7rem;
+}
+
+.hero-stamp-caption {
+    display: block;
+    margin-top: 5px;
+    color: var(--ink-faint);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.55;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.hero-stamp-postmark {
+    position: absolute;
+    top: 14px;
+    left: -58px;
+    width: 104px;
+    height: 38px;
+    stroke: rgba(56, 41, 30, 0.35);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    transform: rotate(-4deg);
+}
+
+/* Petunjuk gulir: garis rambut + label kecil ala stationery */
+.scroll-cue {
+    display: grid;
+    justify-items: center;
+    gap: 0.55rem;
+    margin: clamp(2.2rem, 4.5vh, 3.2rem) auto 0;
+    color: var(--ink-faint);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.cue-line {
+    display: block;
+    width: 1px;
+    height: 34px;
+    background: var(--rule);
+    transition: background-color 0.25s ease, height 0.25s ease;
+}
+
+.cue-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+}
+
+.scroll-cue:hover {
+    color: var(--wine);
+}
+
+.scroll-cue:hover .cue-line {
+    height: 42px;
+    background-color: var(--wine);
+}
+
+.scroll-cue:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 6px;
+    padding: 0.4rem 0.8rem;
+}
+
+/* ===== INTERLUDE: surat — kertas sedikit lebih tua + amplop kraft ===== */
+
+.interlude-scene {
+    display: grid;
+    align-items: center;
+    padding-block: clamp(3rem, 8vh, 5rem);
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 250, 238, 0.4), transparent 62%),
+        linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+}
+
+.letter-section-content {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+    width: min(100%, 1120px);
+    margin: auto;
+}
+
+.letter-section-copy {
+    max-width: 24rem;
+}
+
+.letter-kicker,
+.message-letter-label {
+    color: var(--wine);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.letter-section-copy h2 {
+    margin: 1rem 0 1.25rem;
+    color: var(--ink);
+    font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 500;
+    line-height: 0.95;
+}
+
+.letter-section-copy > p:not(.letter-kicker) {
+    max-width: 22rem;
+    color: var(--ink-soft);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1rem;
+}
+
+.letter-section-copy .letter-instruction {
+    margin-top: 1.5rem;
+    color: var(--wine);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.message-stage {
+    position: relative;
+    width: min(100%, 650px);
+    height: clamp(320px, 48vh, 410px);
+    margin: auto;
+    overflow: visible;
+}
+
+/* ===== Surat terbuka: lembar kertas + amplop kraft ===== */
+
+.friend-letter-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(90vw, 620px);
+    max-width: none;
+    max-height: min(86vh, 760px);
+    max-height: min(86svh, 760px);
+    margin: 0;
+    padding: clamp(1.4rem, 5vw, 3rem);
+    overflow-y: auto;
+    border: 1px solid rgba(86, 66, 46, 0.4);
+    background: linear-gradient(145deg, #fffaf0, #f2e7d0);
+    box-shadow: 0 24px 80px rgba(52, 36, 20, 0.4);
+    color: #4a3526;
+    transform: translate(-50%, -50%);
+}
+
+.friend-letter-dialog[open] {
+    display: block;
+}
+
+.friend-letter-dialog::backdrop {
+    background: rgba(40, 29, 19, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.friend-letter-close {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.65rem;
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid rgba(111, 43, 38, 0.4);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--wine);
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.friend-letter-close:focus-visible {
+    outline: 2px solid var(--wine);
+    outline-offset: 3px;
+}
+
+.friend-letter-paper {
+    position: relative;
+    padding: clamp(0.35rem, 2vw, 1rem);
+}
+
+.friend-letter-paper::before {
+    position: absolute;
+    top: -0.75rem;
+    left: 34%;
+    width: 5.2rem;
+    height: 1.5rem;
+    background: rgba(222, 196, 148, 0.62);
+    content: "";
+    transform: rotate(-4deg);
+}
+
+.friend-letter-paper .message-letter-label {
+    margin-bottom: 0.45rem;
+    color: #a4574c;
+    font-size: 0.56rem;
+}
+
+.friend-letter-paper h2 {
+    margin-bottom: 0.55rem;
+    color: var(--wine-deep);
+    font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.friend-letter-paper > p:not(.message-letter-label, .message-letter-signoff, .message-letter-date, .message-letter-ps) {
+    margin-top: 0.5rem;
+    font-family: 'Special Elite', 'Courier New', monospace;
+    font-size: clamp(0.86rem, 1.4vw, 0.98rem);
+    line-height: 1.75;
+}
+
+.friend-letter-paper .message-letter-ps {
+    margin-top: 1rem;
+    color: #8e5a4c;
+    font-family: 'Special Elite', 'Courier New', monospace;
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+.friend-letter-paper .message-letter-date {
+    margin-bottom: 0.8rem;
+    color: var(--ink-faint);
+    font-family: 'Special Elite', 'Courier New', monospace;
+    font-size: 0.68rem;
+}
+
+.friend-letter-paper .message-letter-signoff {
+    margin-top: 0.75rem;
+    color: #8e3537;
+    font-family: 'Caveat', 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.friend-letter-paper .message-letter-stamp {
+    position: absolute;
+    top: 1.15rem;
+    right: 1.15rem;
+    display: grid;
+    width: 2rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px dashed #b0685e;
+    border-radius: 50%;
+    color: #a25450;
+}
+
+.message-envelope {
+    position: absolute;
+    top: 52%;
+    left: 0;
+    right: 0;
+    z-index: auto;
+    width: min(100%, 620px);
+    height: 58%;
+    margin-inline: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.message-envelope-back,
+.message-envelope-front,
+.message-envelope-flap {
+    position: absolute;
+    inset: 0;
+}
+
+.message-envelope-back {
+    z-index: 1;
+    border: 1px solid rgba(255, 239, 218, 0.85);
+    border-radius: 7px;
+    background: linear-gradient(145deg, #d6a078, #b86f58);
+    box-shadow: 0 18px 42px rgba(74, 54, 33, 0.3);
+}
+
+.message-envelope-front {
+    z-index: 3;
+    background: linear-gradient(145deg, #eac39b, #c38562);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+
+.message-envelope-flap {
+    z-index: 4;
+    height: 68%;
+    background: linear-gradient(145deg, #f1d4b0, #d9a77f);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    backface-visibility: hidden;
+    transition: transform 0.55s cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+
+.message-envelope-address {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    z-index: 5;
+    color: rgba(101, 38, 32, 0.85);
+    font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+    font-size: 1.45rem;
+    font-weight: 600;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s ease;
+}
+
+.message-envelope-seal {
+    position: absolute;
+    top: 57%;
+    left: 50%;
+    z-index: 6;
+    display: grid;
+    width: 2.7rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgba(255, 246, 232, 0.8);
+    border-radius: 50%;
+    background: var(--wine);
+    box-shadow: 0 4px 12px rgba(74, 54, 33, 0.3);
+    color: #f7ead8;
+    font-size: 1.25rem;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s ease;
+}
+
+.message-envelope:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 6px;
+}
+
+/* ===== GALERI: album foto di atas kertas — polaroid ===== */
+
+.gallery-scene {
+    display: flex;
+    height: 100svh;
+    min-height: 100svh;
+    align-items: center;
+    padding-block: 1.5rem;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 251, 240, 0.5), transparent 55%),
+        #f3ecda;
+}
+
+.gallery-scene .scene-content {
+    width: min(100%, 1120px);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 0.75rem;
+}
+
+.section-title {
+    margin: 0.45rem 0 1.75rem;
+    color: var(--ink);
+    font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+    font-size: clamp(3rem, 5.3vw, 4.4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.gallery-scene .section-title {
+    flex: 0 0 auto;
+    margin: 0;
+    text-align: center;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    align-items: start;
+    gap: 1rem;
+}
+
+/* Masonry via JS: foto tampil dengan rasio aslinya tanpa ter-crop */
+.gallery-grid.is-masonry {
+    position: relative;
+    display: block;
+}
+
+.gallery-grid.is-masonry .photo-space {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.gallery-choices {
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.media-card {
+    min-width: 5.5rem;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid rgba(56, 41, 30, 0.45);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.media-card:hover {
+    border-color: var(--wine);
+    color: var(--wine-deep);
+}
+
+.media-card.is-active {
+    border-color: var(--wine);
+    background: var(--wine);
+    color: #f7ead8;
+}
+
+.media-card:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.gallery-source-link {
+    flex: 0 0 auto;
+    align-self: center;
+    margin: 0;
+    color: var(--ink-faint);
+    font-size: 0.75rem;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.gallery-source-link:hover {
+    color: var(--wine-deep);
+}
+
+.gallery-media-panel[hidden] {
+    display: none;
+}
+
+.gallery-media-panel {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: 0.25rem 0.25rem 1.4rem;
+    scrollbar-color: rgba(56, 41, 30, 0.45) transparent;
+    scrollbar-width: thin;
+}
+
+.gallery-media-panel::-webkit-scrollbar {
+    width: 0.45rem;
+}
+
+.gallery-media-panel::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(56, 41, 30, 0.45);
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 320px));
+    justify-content: center;
+    gap: 1rem;
+}
+
+.video-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 0.5rem;
+    background: #4a3a2c;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(56, 41, 30, 0.24);
+    transition: opacity 0.2s ease;
+}
+
+.video-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-card:hover {
+    opacity: 0.88;
+}
+
+.video-card:focus-visible,
+.photo-space:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.video-card-caption {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.45rem;
+    left: 0.5rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 0.25rem;
+    background: rgba(32, 24, 16, 0.72);
+    color: #f7ead8;
+    font-size: 0.75rem;
+    text-align: left;
+}
+
+.photo-space {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.15;
+    padding: 0;
+    border: 8px solid #fdf9ec;
+    border-width: 8px 8px 22px;
+    border-radius: 0.25rem;
+    background: #fdf9ec;
+    box-shadow: 0 5px 14px rgba(56, 41, 30, 0.2);
+    cursor: zoom-in;
+    appearance: none;
+    transition: opacity 0.2s ease, transform 0.3s ease;
+}
+
+/* Polaroid galeri: kemiringan kecil bergantian via --tilt (dipakai
+   transform masonry), washi tape di tepi atas — album kenangan */
+.photo-space:nth-child(3n + 1) { --tilt: -1.6deg; }
+.photo-space:nth-child(3n + 2) { --tilt: 1.1deg; }
+.photo-space:nth-child(3n) { --tilt: -0.7deg; }
+
+.photo-space::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    z-index: 2;
+    width: 64px;
+    height: 18px;
+    background: linear-gradient(180deg, rgba(236, 218, 176, 0.92) 0%, rgba(220, 198, 148, 0.86) 100%);
+    box-shadow: 0 2px 5px rgba(56, 41, 30, 0.18);
+    clip-path: polygon(2% 0, 30% 4%, 62% 0, 98% 6%, 100% 32%, 96% 66%, 100% 100%, 64% 95%, 30% 100%, 0 92%, 4% 58%, 0 26%);
+    left: 12%;
+    transform: rotate(-3deg);
+}
+
+.photo-space:nth-child(2n)::before {
+    left: auto;
+    right: 12%;
+    transform: rotate(2.5deg);
+}
+
+.photo-space img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0.15rem;
+    object-fit: cover;
+}
+
+.photo-space:hover {
+    opacity: 0.92;
+    --tilt: 0deg;
+}
+
+/* ===== FILM: satu "cetakan foto" dijepit sudut album ===== */
+
+.film-scene {
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 70% 30%, rgba(255, 251, 240, 0.4), transparent 55%),
+        #ece2cd;
+}
+
+.film-content {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    width: min(100%, 1120px);
+    grid-template-columns: minmax(180px, 0.65fr) minmax(0, 1.35fr);
+    align-items: center;
+    gap: clamp(2rem, 7vw, 6rem);
+    margin: auto;
+}
+
+.film-copy {
+    position: relative;
+    z-index: 1;
+}
+
+.film-kicker {
+    color: var(--wine);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.film-copy .section-title {
+    margin: 0.5rem 0 0.75rem;
+}
+
+.film-copy > p:last-child {
+    color: var(--ink-soft);
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.film-frame {
+    position: relative;
+    width: 100%;
+    padding: 10px;
+}
+
+.film-mount {
+    position: relative;
+    z-index: 2;
+}
+
+.film-video-card {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 7px solid #fffdf6;
+    border-radius: 0.2rem;
+    background: #2c3d40;
+    box-shadow: 0 14px 34px rgba(56, 41, 30, 0.28);
+    overflow: hidden;
+}
+
+.film-video-card > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.film-caption {
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin-top: 0.9rem;
+    color: var(--ink-faint);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.film-video-card:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+}
+
+/* Sudut album foto klasik: 4 kantong segitiga menahan pojok cetakan.
+   Sudut sengaja MENIMPA pojok kartu supaya terlihat memegangnya. */
+.film-corner {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    background: linear-gradient(145deg, #4c3a28, #3a2a1c);
+    filter: drop-shadow(0 3px 5px rgba(56, 41, 30, 0.35));
+    z-index: 3;
+}
+
+.film-corner-tl {
+    top: 0;
+    left: 0;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.film-corner-tr {
+    top: 0;
+    right: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.film-corner-bl {
+    bottom: 0;
+    left: 0;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+.film-corner-br {
+    bottom: 0;
+    right: 0;
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+}
+
+/* ===== Viewer media ===== */
+
+.media-viewer {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(92vw, 1200px);
+    max-width: none;
+    max-height: 90vh;
+    max-height: 90svh;
+    margin: 0;
+    padding: 3.5rem 1rem 1rem;
+    overflow: hidden;
+    border: 1px solid rgba(247, 234, 216, 0.35);
+    background: #241b13;
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.45);
+    transform: translate(-50%, -50%);
+}
+
+.media-viewer[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.media-viewer::backdrop {
+    background: rgba(30, 22, 15, 0.78);
+    backdrop-filter: blur(7px);
+}
+
+.viewer-close {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.9rem;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgba(247, 234, 216, 0.5);
+    border-radius: 50%;
+    background: transparent;
+    color: #f3e7d0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.viewer-close:focus-visible {
+    outline: 2px solid #f3e7d0;
+    outline-offset: 3px;
+}
+
+.viewer-stage {
+    position: relative;
+    display: grid;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    max-height: calc(90vh - 5.5rem);
+    max-height: calc(90svh - 5.5rem);
+    flex: 0 1 auto;
+    overflow: hidden;
+    place-items: center;
+    background: #171615;
+}
+
+.viewer-stage [hidden] {
+    display: none !important;
+}
+
+.viewer-cover,
+.viewer-image,
+.viewer-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.viewer-cover {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #6b5b46, #3a2e22);
+}
+
+.viewer-cover.is-video {
+    background: radial-gradient(ellipse at center, #5c4a36, #241b13 72%);
+}
+
+.viewer-image,
+.viewer-video {
+    object-fit: contain;
+    background: #111;
+}
+
+.viewer-play-mark {
+    width: 3.5rem;
+    aspect-ratio: 1;
+    border: 1px solid rgba(247, 234, 216, 0.64);
+    border-radius: 50%;
+}
+
+.viewer-photo-mark {
+    width: 3.5rem;
+    fill: none;
+    stroke: rgba(247, 234, 216, 0.72);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.2;
+}
+
+.viewer-cover.is-photo .viewer-play-mark,
+.viewer-cover.is-video .viewer-photo-mark {
+    display: none;
+}
+
+.viewer-cover.is-video .viewer-play-mark {
+    position: relative;
+}
+
+.viewer-cover.is-video .viewer-play-mark::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(50% + 0.2rem);
+    width: 0;
+    height: 0;
+    border-top: 0.45rem solid transparent;
+    border-bottom: 0.45rem solid transparent;
+    border-left: 0.65rem solid rgba(247, 234, 216, 0.85);
+    transform: translate(-50%, -50%);
+}
+
+/* ===== Reveal & animasi ===== */
+
+.reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+body.has-scroll-reveal .reveal {
+    opacity: 0;
+    transform: translateY(42px) scale(0.97);
+    filter: blur(4px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.2, 0.75, 0.25, 1),
+        filter 0.8s ease;
+}
+
+body.has-scroll-reveal .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+@keyframes gather {
+    from {
+        opacity: 0;
+        transform: translate3d(var(--scatter-x), var(--scatter-y), 0) rotate(var(--scatter-rotate)) scale(0.72);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 700px) {
+    .intro-envelope {
+        width: min(84vw, 360px);
+        aspect-ratio: 1.45;
+    }
+
+    .letter-section-content {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+        padding-top: 2.5rem;
+        text-align: center;
+    }
+
+    .letter-section-copy {
+        max-width: 34rem;
+        margin: auto;
+    }
+
+    .letter-section-copy h2 {
+        margin: 0.45rem 0 0.65rem;
+        font-size: clamp(2.6rem, 9vw, 3.8rem);
+    }
+
+    .letter-section-copy > p:not(.letter-kicker) {
+        margin: auto;
+        font-size: 0.88rem;
+    }
+
+    .letter-section-copy .letter-instruction {
+        margin-top: 0.7rem;
+        font-size: 0.65rem;
+    }
+
+    .message-stage {
+        width: min(100%, 560px);
+        height: min(45vh, 340px);
+        min-height: 270px;
+    }
+
+    .message-stage .message-envelope {
+        height: 74%;
+    }
+
+    .friend-letter-dialog {
+        width: calc(100vw - 2rem);
+        padding: 1.6rem 1.25rem;
+    }
+
+    .friend-letter-paper h2 {
+        font-size: 1.6rem;
+    }
+
+    .friend-letter-paper .message-letter-signoff {
+        font-size: 1.05rem;
+    }
+
+    .scene {
+        padding: 5rem 1.25rem 3rem;
+    }
+
+    .gallery-scene {
+        padding-block: 1rem;
+    }
+
+    .interlude-scene {
+        padding: 3rem 1.25rem 2rem;
+    }
+
+    .hero-copy {
+        padding: 2.4rem 1.1rem 2rem;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(2.4rem, 8.5vw, 3.3rem);
+    }
+
+    /* Kipas polaroid mobile: lebih rapat & kecil, tetap terbaca 3 foto */
+    .hero-photo {
+        width: clamp(96px, 27vw, 122px);
+        padding: 5px 5px 16px;
+    }
+
+    .hero-photo-two {
+        width: clamp(106px, 30vw, 136px);
+        margin-inline: -9px;
+        transform: rotate(2deg) translateY(-3px);
+    }
+
+    .hero-photo-one {
+        margin-right: -9px;
+        transform: rotate(-5deg) translateY(6px);
+    }
+
+    .hero-photo-three {
+        margin-left: -9px;
+        transform: rotate(4.5deg) translateY(9px);
+    }
+
+    .hero-photo-two::before {
+        width: 54px;
+        height: 15px;
+        top: -8px;
+    }
+
+    /* Perangko mobile: cukup perangko hati — teks kecil terlalu
+       sempit di 72px, jadi caption disembunyikan */
+    .hero-stamp {
+        width: 68px;
+        top: -1.6rem;
+        right: 0;
+        padding: 5px;
+    }
+
+    .hero-stamp-inner {
+        height: 52px;
+        font-size: 1.25rem;
+    }
+
+    .hero-stamp-caption {
+        display: none;
+    }
+
+    .hero-stamp-postmark {
+        display: none;
+    }
+
+    .cue-line {
+        height: 26px;
+    }
+
+    .gallery-choices {
+        gap: 0.6rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .film-content {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        padding-top: 4.5rem;
+    }
+
+    .film-frame {
+        width: min(100%, 560px);
+        margin: auto;
+        padding: 8px;
+    }
+
+    .film-corner {
+        width: 40px;
+        height: 40px;
+    }
+
+    .film-caption {
+        margin-top: 0.7rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .eyebrow {
+        font-size: 0.62rem;
+        letter-spacing: 0.17em;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+    }
+
+    .photo-space {
+        border-width: 6px 6px 18px;
+    }
+}
+
+@media (max-width: 700px) and (max-height: 520px) {
+    .gallery-scene {
+        padding-block: 0.5rem;
+    }
+
+    .gallery-scene .section-title {
+        margin-bottom: 0.2rem;
+        font-size: clamp(2rem, 5vw, 2.5rem);
+    }
+
+    .gallery-choices {
+        gap: 0.5rem;
+    }
+
+    .gallery-source-link {
+        font-size: 0.68rem;
+    }
+
+    .gallery-media-panel {
+        padding: 0.25rem 0.15rem 0.4rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem 0.45rem;
+    }
+
+    .photo-space {
+        aspect-ratio: 1.3;
+    }
+
+    .intro-scene {
+        gap: 0.75rem;
+    }
+
+    .letter-section-content {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 1rem;
+        text-align: left;
+    }
+
+    .letter-section-copy h2 {
+        margin: 0.5rem 0;
+        font-size: clamp(2rem, 5vw, 2.75rem);
+    }
+
+    .letter-section-copy > p:not(.letter-kicker) {
+        font-size: 0.82rem;
+    }
+
+    .letter-section-copy .letter-instruction {
+        margin-top: 0.7rem;
+    }
+
+    .interlude-scene {
+        min-height: 100vh;
+        padding: 1rem 1.25rem;
+    }
+
+    .message-stage {
+        height: min(76vh, 260px);
+        min-height: 220px;
+    }
+
+    .friend-letter-dialog {
+        max-height: 90svh;
+    }
+}
+
+@media (max-height: 840px) {
+    .hero-photo {
+        width: clamp(120px, 17vw, 158px);
+    }
+
+    .hero-photo-two {
+        width: clamp(132px, 19vw, 174px);
+    }
+
+    .hero-photos {
+        margin-top: clamp(1.4rem, 3.5vh, 2.2rem);
+    }
+
+    .scroll-cue {
+        margin-top: clamp(1.6rem, 3.5vh, 2.4rem);
+    }
+}
+
+@media (max-height: 600px) {
+    .gallery-scene {
+        padding-block: 0.75rem;
+    }
+
+    .gallery-scene .section-title {
+        font-size: clamp(2.4rem, 5.3vw, 3.5rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===== UPGRADE "KIRIMAN UDARA": bingkai airmail, hati berjatuhan,
+   catatan kejutan, penutup manis. Font baru: Caveat (catatan tangan)
+   + Special Elite (badan surat mesin ketik). ===== */
+
+/* Bingkai airmail merah-biru klasik di tepi amplop (intro + surat):
+   dua cincin garis putus-putus (biru luar, merah anggur dalam) —
+   bersih di sudut, khas amplop par avion. */
+.envelope-airmail {
+    position: absolute;
+    inset: 8px;
+    z-index: 4;
+    pointer-events: none;
+    border: 2px dashed rgba(138, 58, 50, 0.72);
+    outline: 2px dashed rgba(66, 96, 132, 0.72);
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+.intro-envelope-paravion {
+    position: absolute;
+    top: 9%;
+    left: 7%;
+    z-index: 5;
+    color: rgba(74, 101, 130, 0.85);
+    font-size: 0.52rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.24em;
+}
+
+/* Hati kecil melayang di layar intro (belakang amplop) */
+.intro-heart {
+    position: absolute;
+    z-index: 0;
+    fill: var(--rose);
+    opacity: 0.55;
+    animation: intro-heart-float 5.5s ease-in-out infinite;
+}
+
+.intro-heart-a { top: 18%; left: 14%; width: 26px; animation-delay: 0s; }
+.intro-heart-b { top: 26%; right: 16%; width: 20px; animation-delay: 1.4s; fill: var(--gold); }
+.intro-heart-c { bottom: 22%; left: 26%; width: 16px; animation-delay: 2.8s; fill: var(--wine); opacity: 0.4; }
+
+@keyframes intro-heart-float {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-14px) rotate(10deg); }
+}
+
+/* Pesawat kertas di pojok kanan atas section (area kosong di samping
+   judul) — jejak putus-putus dari "rumah" menuju pesawat. */
+.hero-plane {
+    position: absolute;
+    top: clamp(3.8rem, 9vh, 6.5rem);
+    right: clamp(2.5rem, 6vw, 5rem);
+    z-index: 0;
+    width: clamp(150px, 17vw, 230px);
+    color: var(--ink-faint);
+    transform: rotate(-3deg);
+}
+
+.hero-plane-trail {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 2 8;
+}
+
+.hero-plane-icon {
+    fill: var(--wine);
+    stroke: rgba(56, 41, 30, 0.35);
+    stroke-width: 0.6;
+}
+
+.hero-plane-heart {
+    fill: var(--rose);
+    opacity: 0.8;
+}
+
+/* ===== Amplop surat interlude: animasi membuka + kertas keluar ===== */
+
+.message-envelope-sheet {
+    position: absolute;
+    z-index: 2;
+    left: 9%;
+    right: 9%;
+    top: 16%;
+    height: 60%;
+    border: 1px solid rgba(86, 66, 46, 0.28);
+    border-radius: 4px;
+    background: linear-gradient(180deg, #fffdf4 0%, #f8f1dd 100%);
+    box-shadow: 0 -6px 18px rgba(56, 41, 30, 0.18);
+    opacity: 0;
+    transform: translateY(34%) rotate(-1deg);
+    transform-origin: center bottom;
+    transition: transform 0.55s cubic-bezier(0.2, 0.72, 0.2, 1) 0.18s,
+        opacity 0.35s ease 0.18s;
+}
+
+.message-envelope-sheet-text {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    color: #6f5138;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
+.message-stage.is-opening .message-envelope-flap {
+    transform: rotateX(162deg);
+}
+
+.message-stage.is-opening .message-envelope-seal,
+.message-stage.is-opening .message-envelope-address {
+    opacity: 0;
+}
+
+.message-stage.is-opening .message-envelope-sheet {
+    opacity: 1;
+    transform: translateY(-18%) rotate(-1deg);
+}
+
+/* ===== Surat terbuka: baris muncul berurutan seperti sedang dibaca ===== */
+
+.friend-letter-paper > * {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: letter-line 0.55s ease both;
+}
+
+.friend-letter-paper > *:nth-child(1) { animation-delay: 0.10s; }
+.friend-letter-paper > *:nth-child(2) { animation-delay: 0.22s; }
+.friend-letter-paper > *:nth-child(3) { animation-delay: 0.34s; }
+.friend-letter-paper > *:nth-child(4) { animation-delay: 0.48s; }
+.friend-letter-paper > *:nth-child(5) { animation-delay: 0.62s; }
+.friend-letter-paper > *:nth-child(6) { animation-delay: 0.76s; }
+.friend-letter-paper > *:nth-child(7) { animation-delay: 0.90s; }
+
+@keyframes letter-line {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Hujan hati kertas di seluruh situs ===== */
+
+.petal-field {
+    position: fixed;
+    inset: 0;
+    z-index: 59;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    top: -6vh;
+    left: var(--x, 50%);
+    opacity: var(--o, 0.5);
+    animation: petal-fall var(--d, 16s) linear var(--delay, 0s) infinite;
+}
+
+.petal svg {
+    display: block;
+    width: var(--s, 12px);
+    height: var(--s, 12px);
+    animation: petal-sway 6s ease-in-out infinite alternate;
+}
+
+@keyframes petal-fall {
+    to { transform: translateY(116vh); }
+}
+
+@keyframes petal-sway {
+    from { transform: translateX(-16px) rotate(-26deg); }
+    to { transform: translateX(16px) rotate(20deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .petal-field { display: none; }
+}
+
+/* ===== KEJUTAN: tiga catatan kecil dalam amplop — kartu terbalik ===== */
+
+.surprise-scene {
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 50% 38%, rgba(255, 251, 240, 0.5), transparent 60%),
+        linear-gradient(180deg, var(--paper-deep) 0%, var(--paper) 100%);
+}
+
+.surprise-content {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+}
+
+.surprise-kicker {
+    color: var(--wine);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.surprise-sub {
+    max-width: 30rem;
+    margin-top: -0.4rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+}
+
+.surprise-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+    width: min(100%, 920px);
+    margin-top: clamp(1.4rem, 4vh, 2.4rem);
+    perspective: 1400px;
+}
+
+.flip-card {
+    position: relative;
+    height: clamp(230px, 34vh, 280px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+}
+
+.flip-card:nth-child(2n) { transform: rotate(1.2deg); }
+.flip-card:nth-child(3n + 1) { transform: rotate(-1.4deg); }
+
+.flip-card:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 8px;
+}
+
+.flip-inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.flip-card.is-flipped .flip-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-face {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.8rem;
+    padding: 1.4rem;
+    border-radius: 10px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flip-front {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.28), transparent 40%),
+        linear-gradient(150deg, #e8c9a4 0%, #d2a079 55%, #c08a63 100%);
+    box-shadow: 0 12px 26px rgba(56, 41, 30, 0.26);
+}
+
+.flip-front-tag {
+    color: rgba(56, 41, 30, 0.75);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+}
+
+.flip-front-heart {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 246, 232, 0.8);
+    border-radius: 50%;
+    background: var(--wine);
+    color: #f7ead8;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 10px rgba(74, 54, 33, 0.28);
+}
+
+.flip-front-hint {
+    color: rgba(56, 41, 30, 0.68);
+    font-family: 'Caveat', cursive;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.flip-card:hover .flip-front-heart {
+    animation: heart-beat 1.2s ease-in-out infinite;
+}
+
+@keyframes heart-beat {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.14); }
+    60% { transform: scale(0.96); }
+}
+
+.flip-back {
+    transform: rotateY(180deg);
+    border: 1px dashed rgba(111, 43, 38, 0.45);
+    background:
+        repeating-linear-gradient(180deg, transparent 0 30px, rgba(138, 90, 74, 0.12) 30px 31px),
+        linear-gradient(170deg, #fffdf3 0%, #f6eedb 100%);
+    box-shadow: 0 12px 26px rgba(56, 41, 30, 0.2);
+}
+
+.flip-back-note {
+    max-width: 22ch;
+    color: var(--ink);
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.flip-back-note em {
+    color: var(--wine-deep);
+}
+
+/* ===== PENUTUP: penutup manis tanpa tekanan ===== */
+
+.closing-scene {
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(255, 251, 240, 0.55), transparent 62%),
+        linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+}
+
+.closing-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: min(100%, 640px);
+    margin: auto;
+    padding: clamp(2rem, 6vw, 3.4rem) clamp(1.2rem, 4vw, 2.4rem);
+    justify-items: center;
+    text-align: center;
+    row-gap: 1.1rem;
+}
+
+.closing-heart {
+    width: clamp(40px, 6vw, 54px);
+    fill: var(--wine);
+    filter: drop-shadow(0 6px 12px rgba(111, 43, 38, 0.3));
+    animation: heart-beat 2.6s ease-in-out infinite;
+}
+
+.closing-title {
+    color: var(--ink);
+    font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1.05;
+}
+
+.closing-line {
+    color: var(--wine-deep);
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+    font-weight: 600;
+}
+
+.closing-note {
+    max-width: 26rem;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+.closing-again {
+    display: inline-block;
+    margin-top: 0.4rem;
+    padding: 0.55rem 1.3rem;
+    border: 1px dashed rgba(111, 43, 38, 0.5);
+    border-radius: 999px;
+    color: var(--wine-deep);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.closing-again:hover {
+    background: var(--wine);
+    border-color: var(--wine);
+    color: #f7ead8;
+}
+
+.closing-again:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+}
+
+.closing-footer {
+    margin-top: 1.6rem;
+    color: var(--ink-faint);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+/* ===== Responsive untuk bagian baru ===== */
+
+@media (max-width: 700px) {
+    .intro-envelope-paravion {
+        font-size: 0.45rem;
+        letter-spacing: 0.18em;
+    }
+
+    .surprise-cards {
+        grid-template-columns: minmax(0, 1fr);
+        width: min(100%, 340px);
+        gap: 1.1rem;
+    }
+
+    .flip-card {
+        height: 210px;
+    }
+
+    .flip-back-note {
+        max-width: 26ch;
+        font-size: 1.25rem;
+    }
+
+    .closing-content {
+        row-gap: 0.9rem;
+    }
+
+    .closing-title {
+        font-size: clamp(2em, 8vw, 2.6rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .intro-envelope-paravion {
+        display: none;
+    }
+}
+
+@media (max-width: 899px) {
+    .hero-plane {
+        display: none;
+    }
 }
