@@ -1629,6 +1629,7 @@ body.has-scroll-reveal .reveal.is-visible {
     50% { transform: translateY(-14px) rotate(10deg); }
 }
 
+/* Pesawat kertas + jejak putus-putus: "cinta terbang ke Singapura" */
 /* Pesawat kertas di pojok kanan atas section (area kosong di samping
    judul) — jejak putus-putus dari "rumah" menuju pesawat. */
 .hero-plane {
@@ -2027,7 +2028,7 @@ body.has-scroll-reveal .reveal.is-visible {
     }
 
     .closing-title {
-        font-size: clamp(2em, 8vw, 2.6rem);
+        font-size: clamp(2rem, 8vw, 2.6rem);
     }
 }
 
@@ -2035,6 +2036,7 @@ body.has-scroll-reveal .reveal.is-visible {
     .intro-envelope-paravion {
         display: none;
     }
+
 }
 
 @media (max-width: 899px) {
