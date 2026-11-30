@@ -3,19 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Vibes</title>
+  <title>Untuk Charline — Kiriman dari Rumah</title>
+  <meta name="description" content="Sebuah surat perpisahan kecil untuk Charline, dari teman-temannya di rumah.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Dancing+Script:wght@500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <dialog class="letter-intro" id="letter-intro" aria-label="Surat untuk Charline">
     <div class="intro-scene">
+      <svg class="intro-heart intro-heart-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.54 2 8.89 2 5.9 4.42 3.5 7.5 3.5c1.74 0 3.41.81 4.5 2.09C13.09 4.31 14.76 3.5 16.5 3.5 19.58 3.5 22 5.9 22 8.89c0 3.73-3.4 6.61-6.55 9.14L12 21.35z"/></svg>
+      <svg class="intro-heart intro-heart-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.54 2 8.89 2 5.9 4.42 3.5 7.5 3.5c1.74 0 3.41.81 4.5 2.09C13.09 4.31 14.76 3.5 16.5 3.5 19.58 3.5 22 5.9 22 8.89c0 3.73-3.4 6.61-6.55 9.14L12 21.35z"/></svg>
+      <svg class="intro-heart intro-heart-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.54 2 8.89 2 5.9 4.42 3.5 7.5 3.5c1.74 0 3.41.81 4.5 2.09C13.09 4.31 14.76 3.5 16.5 3.5 19.58 3.5 22 5.9 22 8.89c0 3.73-3.4 6.61-6.55 9.14L12 21.35z"/></svg>
       <button class="intro-envelope" type="button" aria-label="Masuk ke website">
         <span class="intro-envelope-back" aria-hidden="true"></span>
         <span class="intro-envelope-front" aria-hidden="true"></span>
         <span class="intro-envelope-flap" aria-hidden="true"></span>
+        <span class="envelope-airmail" aria-hidden="true"></span>
+        <span class="intro-envelope-paravion" aria-hidden="true">PAR AVION &middot; VIA UDARA</span>
         <span class="intro-envelope-label" aria-hidden="true">FOR CHARLINE</span>
         <span class="intro-envelope-seal" aria-hidden="true">&hearts;</span>
       </button>
@@ -25,9 +31,15 @@
 
   <main>
     <section class="scene hero-scene" id="home">
+<svg class="hero-plane" viewBox="0 0 300 110" aria-hidden="true">
+          <path class="hero-plane-trail" d="M10 96 C 66 88, 96 54, 152 48 C 208 42, 236 22, 274 16"/>
+          <path class="hero-plane-icon" d="M258 6 L292 15 L260 27 L266 16 Z"/>
+          <path class="hero-plane-heart" transform="translate(150 34) scale(0.55)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.54 2 8.89 2 5.9 4.42 3.5 7.5 3.5c1.74 0 3.41.81 4.5 2.09C13.09 4.31 14.76 3.5 16.5 3.5 19.58 3.5 22 5.9 22 8.89c0 3.73-3.4 6.61-6.55 9.14L12 21.35z"/>
+          <path class="hero-plane-heart" transform="translate(70 62) scale(0.4)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.54 2 8.89 2 5.9 4.42 3.5 7.5 3.5c1.74 0 3.41.81 4.5 2.09C13.09 4.31 14.76 3.5 16.5 3.5 19.58 3.5 22 5.9 22 8.89c0 3.73-3.4 6.61-6.55 9.14L12 21.35z"/>
+        </svg>
       <div class="hero-copy">
         <p class="eyebrow">FOR CHARLINE, FROM HOME</p>
-        <h1 aria-label="Different Time Zones, Same Friendship">
+                <h1 aria-label="Different Time Zones, Same Friendship">
           <span class="scatter-word word-one" aria-hidden="true">Different Time Zones,</span>
           <span class="scatter-word word-two" aria-hidden="true">Same Friendship.</span>
         </h1>
@@ -67,8 +79,10 @@
         <div class="message-stage">
           <button class="message-envelope" type="button" aria-controls="friend-letter-dialog" aria-expanded="false" aria-label="Buka surat untuk Charline">
             <span class="message-envelope-back" aria-hidden="true"></span>
+            <span class="message-envelope-sheet" aria-hidden="true"><span class="message-envelope-sheet-text">Dear Charline,</span></span>
             <span class="message-envelope-front" aria-hidden="true"></span>
             <span class="message-envelope-flap" aria-hidden="true"></span>
+            <span class="envelope-airmail" aria-hidden="true"></span>
             <span class="message-envelope-address" aria-hidden="true">For Charline</span>
             <span class="message-envelope-seal" aria-hidden="true">&hearts;</span>
           </button>
@@ -120,14 +134,74 @@
         </div>
       </div>
     </section>
+
+    <section class="scene surprise-scene" id="kejutan" aria-labelledby="surprise-title">
+      <div class="scene-content surprise-content">
+        <p class="surprise-kicker reveal">SEDIKIT KEJUTAN BUAT KAMU</p>
+        <h2 class="section-title reveal" id="surprise-title">Tiga catatan kecil</h2>
+        <p class="surprise-sub reveal">Kami menyisipkan catatan kecil di dalam amplop — buka satu-satu ya.</p>
+        <div class="surprise-cards">
+          <button class="flip-card reveal" type="button" aria-expanded="false">
+            <span class="flip-inner">
+              <span class="flip-face flip-front">
+                <span class="flip-front-tag">Catatan 01</span>
+                <span class="flip-front-heart" aria-hidden="true">&hearts;</span>
+                <span class="flip-front-hint">Ketuk untuk membuka</span>
+              </span>
+              <span class="flip-face flip-back">
+                <span class="flip-back-note">Semoga Singapura berbaik hati sama kamu — langitnya cerah, makanannya enak, dan orang-orangnya hangat.</span>
+              </span>
+            </span>
+          </button>
+          <button class="flip-card reveal" type="button" aria-expanded="false">
+            <span class="flip-inner">
+              <span class="flip-face flip-front">
+                <span class="flip-front-tag">Catatan 02</span>
+                <span class="flip-front-heart" aria-hidden="true">&hearts;</span>
+                <span class="flip-front-hint">Ketuk untuk membuka</span>
+              </span>
+              <span class="flip-face flip-back">
+                <span class="flip-back-note">Kalau kangen rumah, buka lagi website ini ya. Semua kenangan kami disimpan di sini.</span>
+              </span>
+            </span>
+          </button>
+          <button class="flip-card reveal" type="button" aria-expanded="false">
+            <span class="flip-inner">
+              <span class="flip-face flip-front">
+                <span class="flip-front-tag">Catatan 03</span>
+                <span class="flip-front-heart" aria-hidden="true">&hearts;</span>
+                <span class="flip-front-hint">Ketuk untuk membuka</span>
+              </span>
+              <span class="flip-face flip-back">
+                <span class="flip-back-note">Ini bukan goodbye, cuma <em>see you later</em>. Jarak cuma garis di peta.</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene closing-scene" id="penutup" aria-labelledby="closing-title">
+      <div class="closing-content">
+        <svg class="closing-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.54 2 8.89 2 5.9 4.42 3.5 7.5 3.5c1.74 0 3.41.81 4.5 2.09C13.09 4.31 14.76 3.5 16.5 3.5 19.58 3.5 22 5.9 22 8.89c0 3.73-3.4 6.61-6.55 9.14L12 21.35z"/></svg>
+        <h2 class="closing-title reveal" id="closing-title">Sampai jumpa lagi, Charline.</h2>
+        <p class="closing-line reveal">Ini bukan perpisahan — cuma <em>see you later</em>.</p>
+        <p class="closing-note reveal">Kabari kami ya. Kami menunggu cerita-cerita baru dari Singapura.</p>
+        <a class="closing-again reveal" href="#home">Baca ulang dari awal &uarr;</a>
+        <p class="closing-footer">Dibuat dengan penuh cinta oleh teman-temanmu di rumah &middot; November 2026</p>
+      </div>
+    </section>
   </main>
+  <div class="petal-field" aria-hidden="true"></div>
   <dialog class="friend-letter-dialog" id="friend-letter-dialog" aria-labelledby="friend-letter-title">
     <button class="friend-letter-close" type="button" aria-label="Tutup surat">&times;</button>
     <article class="friend-letter-paper">
       <p class="message-letter-label">FOR YOUR NEW CHAPTER</p>
+      <p class="message-letter-date">Home, November 2026</p>
       <h2 id="friend-letter-title">Dear Charline,</h2>
       <p>As you begin this new chapter in Singapore, we hope it brings you joy, new adventures, and people who feel like home.</p>
       <p>No matter the distance, we&rsquo;ll always be cheering you on. We&rsquo;re so proud of you.</p>
+      <p class="message-letter-ps">P.S. Keep this letter, and reread it whenever home feels far away.</p>
       <p class="message-letter-signoff">With all our love,<br>Your friends from home</p>
       <span class="message-letter-stamp" aria-hidden="true">&hearts;</span>
     </article>
