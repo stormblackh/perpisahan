@@ -169,13 +169,25 @@ window.addEventListener("resize", () => {
 
 layoutGalleryMasonry();
 
+/* Semua video diputar langsung dari aset lokal di situs. */
 galleryMedia.videos.forEach((video) => {
-    const link = document.createElement("a");
-    link.className = "video-card";
-    link.href = video.href;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", video.label);
+    let card;
+
+    if (video.src) {
+        card = document.createElement("button");
+        card.type = "button";
+        card.dataset.mediaKind = "video";
+        card.dataset.mediaSrc = video.src;
+        card.dataset.mediaPoster = video.poster;
+    } else {
+        card = document.createElement("a");
+        card.href = video.href;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+    }
+
+    card.className = "video-card";
+    card.setAttribute("aria-label", video.label);
 
     const poster = document.createElement("img");
     poster.src = video.poster;
@@ -183,11 +195,15 @@ galleryMedia.videos.forEach((video) => {
     poster.loading = "lazy";
     poster.decoding = "async";
 
-    const caption = document.createElement("span");
-    caption.className = "video-card-caption";
-    caption.textContent = "Tonton di Google Drive";
-    link.append(poster, caption);
-    videoGrid.append(link);
+    if (video.src) {
+        const playMark = document.createElement("span");
+        playMark.className = "video-card-play";
+        card.append(poster, playMark);
+    } else {
+        card.append(poster);
+    }
+
+    videoGrid.append(card);
 });
 
 const filmVideoCard = document.querySelector("[data-film-video]");
@@ -264,6 +280,7 @@ document.querySelectorAll("[data-media-kind]").forEach((mediaCard) => {
             viewerCover.hidden = true;
 
             if (mediaKind === "video") {
+                viewerVideo.poster = mediaCard.dataset.mediaPoster || "";
                 viewerVideo.src = mediaSource;
                 viewerVideo.hidden = false;
                 viewerVideo.load();
@@ -289,6 +306,7 @@ mediaViewer.addEventListener("click", (event) => {
 mediaViewer.addEventListener("close", () => {
     viewerVideo.pause();
     viewerVideo.removeAttribute("src");
+    viewerVideo.removeAttribute("poster");
     viewerVideo.load();
     viewerImage.removeAttribute("src");
     viewerImage.hidden = true;

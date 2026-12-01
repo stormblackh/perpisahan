@@ -645,11 +645,74 @@ window.galleryMedia = {
   ],
   "videos": [
     {
-      "label": "Tonton video kenangan di Google Drive",
+      "label": "Putar video kenangan 1",
       "poster": "img/gallery/video-001.jpg",
+      "src": "img/gallery/video-001.mp4",
       "width": 1000,
-      "height": 562,
-      "href": "https://drive.google.com/file/d/1EBqtMAoWDkDOjIxxBjO7n-vOv-3aGo94/view"
+      "height": 562
+    },
+    {
+      "label": "Putar video kenangan 2",
+      "poster": "img/gallery/video-002.jpg",
+      "src": "img/gallery/video-002.mp4",
+      "width": 848,
+      "height": 480
+    },
+    {
+      "label": "Putar video kenangan 3",
+      "poster": "img/gallery/video-003.jpg",
+      "src": "img/gallery/video-003.mp4",
+      "width": 848,
+      "height": 480
+    },
+    {
+      "label": "Putar video kenangan 4",
+      "poster": "img/gallery/video-004.jpg",
+      "src": "img/gallery/video-004.mp4",
+      "width": 480,
+      "height": 864
+    },
+    {
+      "label": "Putar video kenangan 5",
+      "poster": "img/gallery/video-005.jpg",
+      "src": "img/gallery/video-005.mp4",
+      "width": 848,
+      "height": 478
+    },
+    {
+      "label": "Putar video kenangan 6",
+      "poster": "img/gallery/video-006.jpg",
+      "src": "img/gallery/video-006.mp4",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "label": "Putar video kenangan 7",
+      "poster": "img/gallery/video-007.jpg",
+      "src": "img/gallery/video-007.mp4",
+      "width": 848,
+      "height": 480
+    },
+    {
+      "label": "Putar video kenangan 8",
+      "poster": "img/gallery/video-008.jpg",
+      "src": "img/gallery/video-008.mp4",
+      "width": 480,
+      "height": 864
+    },
+    {
+      "label": "Putar video kenangan 9",
+      "poster": "img/gallery/video-009.jpg",
+      "src": "img/gallery/video-009.mp4",
+      "width": 368,
+      "height": 368
+    },
+    {
+      "label": "Putar video kenangan 10",
+      "poster": "img/gallery/video-010.jpg",
+      "src": "img/gallery/video-010.mp4",
+      "width": 480,
+      "height": 864
     }
   ]
 };
