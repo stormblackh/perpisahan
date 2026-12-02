@@ -1765,93 +1765,94 @@ body.has-scroll-reveal .reveal.is-visible {
     .dust-field { display: none; }
 }
 
-/* ===== PITA KENANGAN: dua baris foto cetak mengalir tanpa henti —
-   baris atas ke kiri, baris bawah ke kanan, seperti foto yang sedang
-   disortir di atas meja panjang. Loop -50% mulus karena tiap track
-   berisi dua salinan set foto yang sama persis. ===== */
+/* ===== LATAR PITA FOTO PENUTUP: pita kenangan yang tadinya section
+   tersendiri kini menjadi latar section terakhir — dua baris foto
+   terus mengalir pelan berlawanan arah di belakang teks penutup,
+   seperti kenangan yang diputar perlahan. Foto sedikit blur lalu
+   ditimpa kalkir krem: bagian tengah hampir polos agar teks nyaman
+   dibaca, tepi memperlihatkan foto lebih jelas. Loop -50% mulus
+   karena tiap track berisi dua salinan set foto yang sama persis. */
 
-.conveyor-scene {
-    display: flex;
-    align-items: center;
-    background:
-        radial-gradient(ellipse at 50% 40%, rgba(255, 251, 240, 0.5), transparent 62%),
-        linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
-}
-
-.conveyor-content {
+.closing-conveyor {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
     display: grid;
-    justify-items: center;
-    gap: clamp(2rem, 5vh, 3rem);
-    width: 100%;
-}
-
-.conveyor-kicker {
-    color: var(--wine);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-align: center;
-}
-
-.conveyor {
-    display: grid;
-    gap: clamp(1.6rem, 4vh, 2.6rem);
-    width: 100%;
-    padding: 1rem 0;
+    grid-template-rows: 1fr 1fr;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 
-.conveyor-track {
+.closing-conveyor-row {
+    position: relative;
+    overflow: hidden;
+}
+
+.closing-conveyor-track {
     display: flex;
     align-items: center;
+    gap: 10px;
+    height: 100%;
     width: max-content;
-    animation: conveyor-roll 78s linear infinite;
+    animation: closing-conveyor-roll 110s linear infinite;
     will-change: transform;
 }
 
-.conveyor-row-reverse .conveyor-track {
+.closing-conveyor-row-reverse .closing-conveyor-track {
     animation-direction: reverse;
-    animation-duration: 96s;
+    animation-duration: 132s;
 }
 
-.conveyor-row:hover .conveyor-track {
-    animation-play-state: paused;
-}
-
-@keyframes conveyor-roll {
+@keyframes closing-conveyor-roll {
     to { transform: translate3d(-50%, 0, 0); }
 }
 
-.conveyor-photo {
+.closing-conveyor-photo {
     flex: 0 0 auto;
-    height: clamp(150px, 22vh, 225px);
-    margin-right: clamp(1rem, 2.4vw, 1.8rem);
-    padding: 7px 7px 22px;
-    border-radius: 3px;
-    background: var(--paper-card);
-    box-shadow: 0 10px 22px rgba(56, 41, 30, 0.16);
+    height: 100%;
+    /* Garis krem tipis di keliling foto: tiap tile terlihat seperti
+       cetakan yang disengaja, sekaligus melembutkan sambungan antar
+       foto dan batas kedua baris. */
+    box-shadow: 0 0 0 2px rgba(243, 236, 219, 0.55);
 }
 
-.conveyor-photo img {
+/* Rasio bergantian supaya rangkaian foto terasa organik, bukan grid
+   kaku. Pola 3n berulang setiap 12 foto sehingga salinan kedua tetap
+   tersambung mulus di sambungan loop. */
+.closing-conveyor-photo:nth-child(3n + 1) { aspect-ratio: 4 / 5; }
+.closing-conveyor-photo:nth-child(3n + 2) { aspect-ratio: 1 / 1; }
+.closing-conveyor-photo:nth-child(3n) { aspect-ratio: 4 / 3; }
+
+.closing-conveyor-photo img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 2px;
-    filter: saturate(0.92) contrast(0.98) sepia(0.08);
+    filter: blur(2px) saturate(0.78) contrast(0.94) sepia(0.16);
 }
 
-/* Rasio dan kemiringan bergantian supaya terasa seperti foto cetak
-   yang disebar tangan. Pola 3n berulang setiap 12 foto sehingga
-   salinan kedua tetap tersambung mulus. */
-.conveyor-photo:nth-child(3n + 1) { aspect-ratio: 4 / 5; transform: rotate(-1.3deg); }
-.conveyor-photo:nth-child(3n + 2) { aspect-ratio: 1 / 1; transform: rotate(1.1deg); }
-.conveyor-photo:nth-child(3n) { aspect-ratio: 4 / 3; transform: rotate(-0.6deg); }
+/* Kalkir krem di atas foto: gradasi vertikal melembutkan tepi atas
+   dan bawah (bawah sedikit lebih pekat untuk baris footer), gradasi
+   radial membuat tengah section nyaris polos (teks di situ)
+   sementara foto di tepi tetap terlihat bergerak. */
+.closing-conveyor::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg,
+            rgba(241, 232, 212, 0.58) 0%,
+            rgba(238, 228, 205, 0.3) 26%,
+            rgba(238, 228, 205, 0.3) 74%,
+            rgba(241, 232, 212, 0.68) 100%),
+        radial-gradient(ellipse 74% 62% at 50% 52%,
+            rgba(243, 235, 216, 0.92) 0%,
+            rgba(243, 235, 216, 0.74) 46%,
+            rgba(243, 235, 216, 0.32) 78%,
+            rgba(243, 235, 216, 0.16) 100%);
+}
 
 @media (prefers-reduced-motion: reduce) {
-    .conveyor-track { animation: none; }
+    .closing-conveyor-track { animation: none; }
 }
 
 /* Detak halus untuk ikon hati kecil di scene penutup. */
@@ -1862,14 +1863,13 @@ body.has-scroll-reveal .reveal.is-visible {
     60% { transform: scale(0.96); }
 }
 
-/* ===== PENUTUP: penutup manis tanpa tekanan ===== */
+/* ===== PENUTUP: teks lorem ipsum di atas pita foto yang terus
+   bergerak pelan sebagai latar — penutup manis tanpa tekanan. ===== */
 
 .closing-scene {
     display: flex;
     align-items: center;
-    background:
-        radial-gradient(ellipse at 50% 42%, rgba(255, 251, 240, 0.55), transparent 62%),
-        linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+    background: var(--paper);
 }
 
 .closing-content {
@@ -1878,7 +1878,7 @@ body.has-scroll-reveal .reveal.is-visible {
     display: grid;
     width: min(100%, 640px);
     margin: auto;
-    padding: clamp(2rem, 6vw, 3.4rem) clamp(1.2rem, 4vw, 2.4rem);
+    padding: clamp(2rem, 6vw, 3.4rem) clamp(1.2rem, 4vw, 2.4rem) clamp(2.8rem, 7vw, 4rem);
     justify-items: center;
     text-align: center;
     row-gap: 1.1rem;
@@ -1919,6 +1919,7 @@ body.has-scroll-reveal .reveal.is-visible {
     padding: 0.55rem 1.3rem;
     border: 1px dashed rgba(111, 43, 38, 0.5);
     border-radius: 999px;
+    background: rgba(243, 235, 216, 0.78);
     color: var(--wine-deep);
     font-size: 0.8rem;
     font-weight: 700;
@@ -1956,10 +1957,12 @@ body.has-scroll-reveal .reveal.is-visible {
         letter-spacing: 0.18em;
     }
 
-    .conveyor-photo {
-        height: clamp(120px, 19vh, 170px);
-        margin-right: 0.9rem;
-        padding: 5px 5px 16px;
+    .closing-conveyor-track {
+        gap: 8px;
+    }
+
+    .closing-conveyor-photo img {
+        filter: blur(1.4px) saturate(0.78) contrast(0.94) sepia(0.16);
     }
 
     .closing-content {
