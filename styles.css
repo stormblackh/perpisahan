@@ -37,16 +37,36 @@ body {
     background-color: var(--paper);
 }
 
-/* Butiran kertas: noise SVG sangat halus di atas seluruh halaman */
+/* Butiran kertas: noise SVG sangat halus di atas seluruh halaman.
+   Lapisan dibuat 3x viewport lalu digeser dengan steps() — grain
+   bergerak patah-patah kecil seperti film analog, bukan noise diam. */
 body::after {
     content: "";
     position: fixed;
-    inset: 0;
+    inset: -100%;
     z-index: 61;
     pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     opacity: var(--grain);
     mix-blend-mode: multiply;
+    animation: grain-shift 8s steps(10) infinite;
+}
+
+@keyframes grain-shift {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-3%, -6%); }
+    20% { transform: translate(-8%, 3%); }
+    30% { transform: translate(4%, -12%); }
+    40% { transform: translate(-3%, 12%); }
+    50% { transform: translate(-8%, 5%); }
+    60% { transform: translate(8%, 0); }
+    70% { transform: translate(0, 8%); }
+    80% { transform: translate(2%, 16%); }
+    90% { transform: translate(-6%, 5%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::after { animation: none; }
 }
 
 /* Bingkai garis tipis ala lembar stationery, konsisten di semua "halaman" */
@@ -1727,191 +1747,119 @@ body.has-scroll-reveal .reveal.is-visible {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* ===== Hujan hati kertas di seluruh situs ===== */
+/* ===== Debu di berkas cahaya: titik-titik kecil melayang sangat
+   pelan di seluruh situs, seperti debu yang tampak di ruang sore
+   yang disinari matahari. Digambar di canvas oleh script.js.
+   Pengganti hujan hati — atmosfer halus, bukan stiker. ===== */
 
-.petal-field {
+.dust-field {
     position: fixed;
     inset: 0;
     z-index: 59;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
-    overflow: hidden;
-}
-
-.petal {
-    position: absolute;
-    top: -6vh;
-    left: var(--x, 50%);
-    opacity: var(--o, 0.5);
-    animation: petal-fall var(--d, 16s) linear var(--delay, 0s) infinite;
-}
-
-.petal svg {
-    display: block;
-    width: var(--s, 12px);
-    height: var(--s, 12px);
-    animation: petal-sway 6s ease-in-out infinite alternate;
-}
-
-@keyframes petal-fall {
-    to { transform: translateY(116vh); }
-}
-
-@keyframes petal-sway {
-    from { transform: translateX(-16px) rotate(-26deg); }
-    to { transform: translateX(16px) rotate(20deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .petal-field { display: none; }
+    .dust-field { display: none; }
 }
 
-/* ===== KEJUTAN: tiga catatan kecil dalam amplop — kartu terbalik ===== */
+/* ===== PITA KENANGAN: dua baris foto cetak mengalir tanpa henti —
+   baris atas ke kiri, baris bawah ke kanan, seperti foto yang sedang
+   disortir di atas meja panjang. Loop -50% mulus karena tiap track
+   berisi dua salinan set foto yang sama persis. ===== */
 
-.surprise-scene {
+.conveyor-scene {
     display: flex;
     align-items: center;
     background:
-        radial-gradient(ellipse at 50% 38%, rgba(255, 251, 240, 0.5), transparent 60%),
-        linear-gradient(180deg, var(--paper-deep) 0%, var(--paper) 100%);
+        radial-gradient(ellipse at 50% 40%, rgba(255, 251, 240, 0.5), transparent 62%),
+        linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
 }
 
-.surprise-content {
+.conveyor-content {
     display: grid;
     justify-items: center;
-    text-align: center;
+    gap: clamp(2rem, 5vh, 3rem);
+    width: 100%;
 }
 
-.surprise-kicker {
+.conveyor-kicker {
     color: var(--wine);
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.2em;
+    text-align: center;
 }
 
-.surprise-sub {
-    max-width: 30rem;
-    margin-top: -0.4rem;
-    color: var(--ink-soft);
-    font-size: 0.95rem;
-}
-
-.surprise-cards {
+.conveyor {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1rem, 3vw, 2rem);
-    width: min(100%, 920px);
-    margin-top: clamp(1.4rem, 4vh, 2.4rem);
-    perspective: 1400px;
+    gap: clamp(1.6rem, 4vh, 2.6rem);
+    width: 100%;
+    padding: 1rem 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 
-.flip-card {
-    position: relative;
-    height: clamp(230px, 34vh, 280px);
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-    font: inherit;
+.conveyor-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: conveyor-roll 78s linear infinite;
+    will-change: transform;
 }
 
-.flip-card:nth-child(2n) { transform: rotate(1.2deg); }
-.flip-card:nth-child(3n + 1) { transform: rotate(-1.4deg); }
-
-.flip-card:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 8px;
+.conveyor-row-reverse .conveyor-track {
+    animation-direction: reverse;
+    animation-duration: 96s;
 }
 
-.flip-inner {
-    position: absolute;
-    inset: 0;
-    transform-style: preserve-3d;
-    transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.25, 1);
+.conveyor-row:hover .conveyor-track {
+    animation-play-state: paused;
 }
 
-.flip-card.is-flipped .flip-inner {
-    transform: rotateY(180deg);
+@keyframes conveyor-roll {
+    to { transform: translate3d(-50%, 0, 0); }
 }
 
-.flip-face {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: 0.8rem;
-    padding: 1.4rem;
-    border-radius: 10px;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+.conveyor-photo {
+    flex: 0 0 auto;
+    height: clamp(150px, 22vh, 225px);
+    margin-right: clamp(1rem, 2.4vw, 1.8rem);
+    padding: 7px 7px 22px;
+    border-radius: 3px;
+    background: var(--paper-card);
+    box-shadow: 0 10px 22px rgba(56, 41, 30, 0.16);
 }
 
-.flip-front {
-    background:
-        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.28), transparent 40%),
-        linear-gradient(150deg, #e8c9a4 0%, #d2a079 55%, #c08a63 100%);
-    box-shadow: 0 12px 26px rgba(56, 41, 30, 0.26);
+.conveyor-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+    filter: saturate(0.92) contrast(0.98) sepia(0.08);
 }
 
-.flip-front-tag {
-    color: rgba(56, 41, 30, 0.75);
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
+/* Rasio dan kemiringan bergantian supaya terasa seperti foto cetak
+   yang disebar tangan. Pola 3n berulang setiap 12 foto sehingga
+   salinan kedua tetap tersambung mulus. */
+.conveyor-photo:nth-child(3n + 1) { aspect-ratio: 4 / 5; transform: rotate(-1.3deg); }
+.conveyor-photo:nth-child(3n + 2) { aspect-ratio: 1 / 1; transform: rotate(1.1deg); }
+.conveyor-photo:nth-child(3n) { aspect-ratio: 4 / 3; transform: rotate(-0.6deg); }
+
+@media (prefers-reduced-motion: reduce) {
+    .conveyor-track { animation: none; }
 }
 
-.flip-front-heart {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    aspect-ratio: 1;
-    border: 1px solid rgba(255, 246, 232, 0.8);
-    border-radius: 50%;
-    background: var(--wine);
-    color: #f7ead8;
-    font-size: 1.4rem;
-    box-shadow: 0 4px 10px rgba(74, 54, 33, 0.28);
-}
-
-.flip-front-hint {
-    color: rgba(56, 41, 30, 0.68);
-    font-family: 'Caveat', cursive;
-    font-size: 1.05rem;
-    font-weight: 600;
-}
-
-.flip-card:hover .flip-front-heart {
-    animation: heart-beat 1.2s ease-in-out infinite;
-}
+/* Detak halus untuk ikon hati kecil di scene penutup. */
 
 @keyframes heart-beat {
     0%, 100% { transform: scale(1); }
     30% { transform: scale(1.14); }
     60% { transform: scale(0.96); }
-}
-
-.flip-back {
-    transform: rotateY(180deg);
-    border: 1px dashed rgba(111, 43, 38, 0.45);
-    background:
-        repeating-linear-gradient(180deg, transparent 0 30px, rgba(138, 90, 74, 0.12) 30px 31px),
-        linear-gradient(170deg, #fffdf3 0%, #f6eedb 100%);
-    box-shadow: 0 12px 26px rgba(56, 41, 30, 0.2);
-}
-
-.flip-back-note {
-    max-width: 22ch;
-    color: var(--ink);
-    font-family: 'Caveat', cursive;
-    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
-    font-weight: 600;
-    line-height: 1.45;
-}
-
-.flip-back-note em {
-    color: var(--wine-deep);
 }
 
 /* ===== PENUTUP: penutup manis tanpa tekanan ===== */
@@ -2008,19 +1956,10 @@ body.has-scroll-reveal .reveal.is-visible {
         letter-spacing: 0.18em;
     }
 
-    .surprise-cards {
-        grid-template-columns: minmax(0, 1fr);
-        width: min(100%, 340px);
-        gap: 1.1rem;
-    }
-
-    .flip-card {
-        height: 210px;
-    }
-
-    .flip-back-note {
-        max-width: 26ch;
-        font-size: 1.25rem;
+    .conveyor-photo {
+        height: clamp(120px, 19vh, 170px);
+        margin-right: 0.9rem;
+        padding: 5px 5px 16px;
     }
 
     .closing-content {

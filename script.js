@@ -314,44 +314,125 @@ mediaViewer.addEventListener("close", () => {
     viewerCover.hidden = false;
 });
 
-/* ===== Hujan hati kertas: hati kecil berjatuhan pelan di seluruh
-   situs — signature website surat viral. Nonaktif bila user memilih
-   reduced motion. ===== */
-(function dropPetalHearts() {
-    const petalField = document.querySelector(".petal-field");
+/* ===== Debu di berkas cahaya: titik kecil melayang sangat pelan
+   di seluruh situs, seperti debu yang terlihat di ruangan sore yang
+   disinari matahari. Digambar di canvas dengan sprite lembut,
+   kedalaman berlapis, dan kedipan halus — atmosfer, bukan dekorasi.
+   Nonaktif bila user memilih reduced motion. ===== */
+(function driftDustMotes() {
+    const field = document.querySelector(".dust-field");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!petalField || reduceMotion) {
+    if (!(field instanceof HTMLCanvasElement) || reduceMotion) {
         return;
     }
 
-    const HEART_PATH = "M12 21.35l-1.45-1.32C5.4 15.36 2 12.54 2 8.89 2 5.9 4.42 3.5 7.5 3.5c1.74 0 3.41.81 4.5 2.09C13.09 4.31 14.76 3.5 16.5 3.5 19.58 3.5 22 5.9 22 8.89c0 3.73-3.4 6.61-6.55 9.14L12 21.35z";
-    const COLORS = ["#a45447", "#c98a7a", "#c2a565", "#7a8ba3"];
-    const count = Math.min(18, Math.max(8, Math.floor(window.innerWidth / 85)));
-
-    for (let index = 0; index < count; index += 1) {
-        const petal = document.createElement("div");
-        petal.className = "petal";
-
-        const color = COLORS[index % COLORS.length];
-        const size = 8 + Math.random() * 7;
-        const duration = 12 + Math.random() * 10;
-
-        petal.style.setProperty("--x", `${(index / count) * 96 + Math.random() * 4}vw`);
-        petal.style.setProperty("--s", `${size}px`);
-        petal.style.setProperty("--d", `${duration}s`);
-        petal.style.setProperty("--delay", `${-Math.random() * duration}s`);
-        petal.style.setProperty("--o", (0.24 + Math.random() * 0.26).toFixed(2));
-
-        petal.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART_PATH}" fill="${color}"/></svg>`;
-        petalField.append(petal);
+    const context = field.getContext("2d");
+    if (!context) {
+        return;
     }
-})();
 
-/* ===== Kejutan: kartu catatan terbalik — ketuk untuk membuka ===== */
-document.querySelectorAll(".flip-card").forEach((card) => {
-    card.addEventListener("click", () => {
-        const flipped = card.classList.toggle("is-flipped");
-        card.setAttribute("aria-expanded", String(flipped));
+    const PALETTE = ["255, 246, 224", "228, 204, 160"];
+
+    /* Sprite titik cahaya lembut (radial gradient), tiga ukuran:
+     * kecil dan tajam sampai besar dan sedikit burek seperti bokeh. */
+    function makeSprite(radius, rgb) {
+        const sprite = document.createElement("canvas");
+        const size = Math.ceil(radius * 8);
+        sprite.width = size;
+        sprite.height = size;
+
+        const spriteContext = sprite.getContext("2d");
+        const half = size / 2;
+        const gradient = spriteContext.createRadialGradient(half, half, 0, half, half, half);
+        gradient.addColorStop(0, `rgba(${rgb}, 1)`);
+        gradient.addColorStop(0.45, `rgba(${rgb}, 0.5)`);
+        gradient.addColorStop(1, `rgba(${rgb}, 0)`);
+        spriteContext.fillStyle = gradient;
+        spriteContext.fillRect(0, 0, size, size);
+
+        return { canvas: sprite, size };
+    }
+
+    const sprites = [];
+    [1.1, 1.9, 3.1].forEach((radius) => {
+        PALETTE.forEach((rgb) => sprites.push(makeSprite(radius, rgb)));
     });
-});
+
+    let width = 0;
+    let height = 0;
+    let motes = [];
+
+    function spawnMote(fromTop) {
+        const depth = 0.4 + Math.random() * 0.6;
+        return {
+            baseX: Math.random() * width,
+            baseY: fromTop ? -16 : Math.random() * height,
+            sprite: sprites[Math.floor(Math.random() * sprites.length)],
+            depth,
+            /* jatuh 2–6 px per detik: butuh menit untuk melintasi layar,
+               jadi terasa melayang, bukan "turun" */
+            fall: (2.2 + Math.random() * 4.2) * depth,
+            swayAmp: 8 + Math.random() * 20,
+            swayFreq: (0.05 + Math.random() * 0.12) * Math.PI * 2,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.05 + Math.random() * 0.15,
+            twinkleSpeed: 0.25 + Math.random() * 0.6,
+            twinklePhase: Math.random() * Math.PI * 2,
+        };
+    }
+
+    function resize() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        field.width = Math.round(width * ratio);
+        field.height = Math.round(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        const target = Math.min(44, Math.max(18, Math.round((width * height) / 44000)));
+        while (motes.length < target) {
+            motes.push(spawnMote(false));
+        }
+        motes.length = target;
+    }
+
+    window.addEventListener("resize", resize, { passive: true });
+    resize();
+
+    let previous = performance.now();
+
+    function frame(now) {
+        const delta = Math.min(0.05, (now - previous) / 1000);
+        previous = now;
+        const elapsed = now / 1000;
+
+        context.clearRect(0, 0, width, height);
+
+        for (const mote of motes) {
+            mote.baseY += mote.fall * delta;
+
+            if (mote.baseY > height + 16) {
+                Object.assign(mote, spawnMote(true));
+                continue;
+            }
+
+            const x = mote.baseX + Math.sin(elapsed * mote.swayFreq + mote.phase) * mote.swayAmp;
+            const twinkle = 0.7 + 0.3 * Math.sin(elapsed * mote.twinkleSpeed + mote.twinklePhase);
+
+            context.globalAlpha = mote.alpha * twinkle;
+            context.drawImage(
+                mote.sprite.canvas,
+                x - mote.sprite.size / 2,
+                mote.baseY - mote.sprite.size / 2,
+                mote.sprite.size,
+                mote.sprite.size
+            );
+        }
+
+        context.globalAlpha = 1;
+        window.requestAnimationFrame(frame);
+    }
+
+    window.requestAnimationFrame(frame);
+})();
